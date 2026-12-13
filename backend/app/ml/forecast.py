@@ -15,6 +15,7 @@ from ..calendar_signals import signals
 from .queueing import crowd_level, wait_stats
 
 VENUE_TYPES = ["hospital", "bank", "railway", "government", "college"]
+CLOSED_ON_HOLIDAYS = {"bank", "government", "college"}
 SIGNAL_KEYS = ["holiday", "after_holiday", "month_start", "month_end", "rain", "event"]
 SIGNAL_LABELS = {
     "holiday": "public holiday",
@@ -110,6 +111,8 @@ class CrowdForecaster:
         if hour < venue["open_hour"] or hour >= venue["close_hour"]:
             return 0.0
         sig = sig or signals(d, hour, venue["id"], venue["city"])
+        if venue["type"] in CLOSED_ON_HOLIDAYS and (sig["holiday"] or d.weekday() == 6):
+            return 0.0  # offices are shut on Sundays and public holidays
         with self._lock:
             p = float(self.model.predict(np.array([_row(venue, d, hour, sig)], dtype=float))[0])
         return max(p, 0.0)
