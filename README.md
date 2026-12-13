@@ -1,5 +1,7 @@
 # FlowSync – Intelligent Queue & Crowd Prediction System
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ritesh-CSE/flowsyncc)
+
 FlowSync is an AI-powered queue management platform for hospitals, banks, railway stations,
 government offices and colleges. It issues digital tokens, monitors queues live, **predicts crowd
 levels and waiting times**, books appointments in the **least crowded slots** (also through a
@@ -113,6 +115,9 @@ export ANTHROPIC_API_KEY=...        # PowerShell: $env:ANTHROPIC_API_KEY="..."
 It uses Claude Opus 5.5 with tool calling (`list_venues`, `find_best_slots`, `book_appointment`,
 `reschedule_appointment`, …), asks you to confirm before it books, changes or cancels anything,
 and has server-side refusal fallbacks switched on.
+
+### Deploy
+Click **Deploy to Render** above (free plan). Render reads `render.yaml`, installs the requirements and starts the server. The free plan sleeps after 15 minutes without visitors (the first visit then takes about a minute) and resets the demo database on each restart.
 
 ### Tests
 ```bash

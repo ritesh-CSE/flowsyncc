@@ -1,0 +1,17 @@
+# One-click deploy on Render: https://render.com/deploy?repo=https://github.com/ritesh-CSE/flowsyncc
+services:
+  - type: web
+    name: flowsync
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/clock
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: FLOWSYNC_DEMO
+        value: "1"
+      # Optional: set ANTHROPIC_API_KEY in the Render dashboard to switch the assistant to Claude
+      - key: ANTHROPIC_API_KEY
+        sync: false
