@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowSync – Admin dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><div class="mark">FS</div>FlowSync <span class="muted small" style="font-weight:600">Admin</span></div>
+  <nav>
+    <span class="clock" id="clock"></span>
+    <label class="row small" style="margin:0;gap:.3rem"><input type="checkbox" id="simToggle" style="width:auto"> Live simulator</label>
+    <a href="/">Visitor app →</a>
+  </nav>
+</header>
+
+<main class="stack">
+  <div class="grid split">
+    <div class="card">
+      <div class="row between"><h2>All venues · live</h2><span class="tiny muted">click a row to manage it</span></div>
+      <table id="overview">
+        <thead><tr><th>Venue</th><th>Waiting</th><th>Est. wait</th><th>Crowd</th><th>Counters</th><th>Arrivals 1h / pred.</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="row between"><h2>Alerts</h2><button class="sm ghost" id="surgeBtn" title="Simulate a sudden crowd surge at the selected venue">⚡ Simulate surge</button></div>
+      <div id="alerts"><div class="empty">All calm.</div></div>
+      <h3 style="margin-top:1rem">Model</h3>
+      <div id="modelCard" class="small"></div>
+    </div>
+  </div>
+
+  <section id="detail" class="stack hidden">
+    <div class="card">
+      <div class="row between">
+        <div><h2 id="dName" style="font-size:1.3rem"></h2><div class="small muted" id="dMeta"></div></div>
+        <div class="row">
+          <span class="small muted">Counters open</span>
+          <button class="sm ghost" id="cMinus">−</button><b id="cNum" class="big" style="font-size:1.3rem"></b><button class="sm ghost" id="cPlus">+</button>
+          <button id="callNext">📢 Call next</button>
+        </div>
+      </div>
+      <div class="grid g4" style="margin-top:1rem">
+        <div class="kpi"><div class="label">Waiting</div><div class="value" id="kW"></div></div>
+        <div class="kpi"><div class="label">Est. wait</div><div class="value" id="kE"></div></div>
+        <div class="kpi"><div class="label">Avg actual wait (1h)</div><div class="value" id="kA"></div></div>
+        <div class="kpi"><div class="label">Hall occupancy</div><div class="value" id="kH"></div></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Counters</h3>
+        <div class="counter-grid" id="counters"></div>
+        <h3 style="margin-top:1rem">Next up</h3>
+        <div id="nextUp" class="row"></div>
+      </div>
+      <div class="card">
+        <h3>Smart staffing advice · today</h3>
+        <ul class="list" id="advice"></ul>
+        <canvas id="staffChart" height="120" style="margin-top:.6rem"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row between"><h3>What-if simulator</h3><span class="tiny muted">test a policy before changing anything on the floor</span></div>
+      <div class="grid g2" style="margin-top:.6rem">
+        <div>
+          <div class="range-row"><label>Counters open</label><input type="range" id="wCounters" min="1" max="10"><b id="wCountersV"></b></div>
+          <div class="range-row"><label>Shift peak visitors to booked slots</label><input type="range" id="wShift" min="0" max="80" step="5" value="0"><b id="wShiftV"></b></div>
+          <div class="range-row"><label>Service time change</label><input type="range" id="wSvc" min="-40" max="40" step="5" value="0"><b id="wSvcV"></b></div>
+          <div class="grid g3" style="margin-top:.8rem" id="wSummary"></div>
+        </div>
+        <canvas id="whatifChart" height="140"></canvas>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <h3>Today's performance</h3>
+        <div id="perf" class="small"></div>
+        <canvas id="weekdayChart" height="150" style="margin-top:.6rem"></canvas>
+      </div>
+      <div class="card">
+        <h3>Feedback insights</h3>
+        <div id="feedback" class="small"></div>
+      </div>
+      <div class="card">
+        <h3>Upcoming appointments</h3>
+        <div id="appts" class="small" style="max-height:340px;overflow:auto"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

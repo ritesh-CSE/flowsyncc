@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowSync – Skip the crowd</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><div class="mark">FS</div>FlowSync</div>
+  <nav>
+    <span class="clock" id="clock"></span>
+    <a href="/admin">Admin dashboard →</a>
+  </nav>
+</header>
+
+<main class="stack">
+  <section>
+    <div class="row between">
+      <div>
+        <h1 style="font-size:1.5rem">Know before you go.</h1>
+        <p class="muted" style="margin:.2rem 0 1rem">Live queues, predicted waits and the calmest time to visit hospitals, banks, stations, government offices and colleges.</p>
+      </div>
+    </div>
+    <div class="chips" id="typeChips"></div>
+    <div class="venues" id="venueList"></div>
+  </section>
+
+  <section id="venuePanel" class="hidden stack">
+    <div class="card">
+      <div class="row between">
+        <div>
+          <h2 id="vName" style="font-size:1.3rem"></h2>
+          <div class="muted small" id="vMeta"></div>
+        </div>
+        <div class="row" id="vBadges"></div>
+      </div>
+      <div class="grid g4" style="margin-top:1rem">
+        <div class="kpi"><div class="label">Waiting now</div><div class="value" id="kWaiting">–</div></div>
+        <div class="kpi"><div class="label">Est. wait if you join</div><div class="value" id="kWait">–</div></div>
+        <div class="kpi"><div class="label">Counters open</div><div class="value" id="kCounters">–</div></div>
+        <div class="kpi"><div class="label">Arrivals this hour (pred.)</div><div class="value" id="kArr">–</div></div>
+      </div>
+      <div id="altBox" style="margin-top:.8rem"></div>
+    </div>
+
+    <div class="grid split">
+      <div class="card">
+        <div class="tabs">
+          <div class="tab active" data-tab="tToken">Get a token now</div>
+          <div class="tab" data-tab="tBook">Book an appointment</div>
+        </div>
+        <div id="tToken">
+          <form id="tokenForm" class="stack">
+            <div class="row">
+              <div class="field"><label>Service</label><select name="service_id" class="svcSelect"></select></div>
+              <div class="field"><label>Priority</label>
+                <select name="priority">
+                  <option value="normal">Normal</option><option value="senior">Senior citizen</option>
+                  <option value="pregnant">Pregnant</option><option value="disabled">Person with disability</option>
+                  <option value="emergency">Emergency</option>
+                </select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label>Your name</label><input name="name" required maxlength="80"></div>
+              <div class="field"><label>Phone (SMS alerts, optional)</label><input name="phone" maxlength="20"></div>
+            </div>
+            <div class="row" style="align-items:flex-end">
+              <div class="field"><label>Travel time to venue (min)</label><input name="travel_minutes" type="number" min="0" max="600" placeholder="e.g. 20"></div>
+              <button type="button" class="ghost" id="useLoc">📍 Use my location</button>
+              <button>Get token</button>
+            </div>
+            <div class="small muted" id="docsHint"></div>
+          </form>
+        </div>
+        <div id="tBook" class="hidden">
+          <form id="slotForm" class="stack">
+            <div class="row">
+              <div class="field"><label>Service</label><select name="service_id" class="svcSelect"></select></div>
+              <div class="field"><label>From</label><input type="date" name="date_from"></div>
+              <div class="field"><label>To</label><input type="date" name="date_to"></div>
+            </div>
+            <div class="row" style="align-items:flex-end">
+              <div class="field"><label>Time of day</label>
+                <select name="window"><option value="any">Any time</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></div>
+              <div class="field"><label>Priority</label>
+                <select name="priority"><option value="normal">Normal</option><option value="senior">Senior citizen</option><option value="pregnant">Pregnant</option><option value="disabled">Person with disability</option><option value="emergency">Emergency</option></select></div>
+              <button>Find calmest slots</button>
+            </div>
+          </form>
+          <div id="slotList" class="slots" style="margin-top:1rem"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Best time to visit · next 7 days</h3>
+        <div id="bestTime" class="callout ok" style="margin:.4rem 0 .8rem"></div>
+        <div id="heatmap" class="heatmap"></div>
+        <div class="legend"><span><i style="background:#d6f2e2"></i>short</span><span><i style="background:#fde6a0"></i>moderate</span><span><i style="background:#ef7676"></i>long wait</span><span><i style="background:#eef0f4"></i>closed</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row between"><h3>Today's forecast</h3><span class="tiny muted">bars: predicted arrivals/hour · line: predicted wait (min) · hover for reasons</span></div>
+      <canvas id="fcChart" height="90"></canvas>
+    </div>
+  </section>
+
+  <section class="grid g2">
+    <div class="card">
+      <h2>My tokens</h2>
+      <div id="myTokens"><div class="empty">No active tokens. Pick a venue above to join a queue.</div></div>
+    </div>
+    <div class="card">
+      <h2>My appointments</h2>
+      <div id="myAppts"><div class="empty">No appointments yet. Use "Book an appointment" or the AI assistant.</div></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/assistant.js"></script>
+</body>
+</html>
